@@ -1,0 +1,9 @@
+{
+  "name": "yas-clinic-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Yas Clinic homepage — static site (HTML, CSS, JS)",
+  "scripts": {
+    "dev": "npx --yes serve . -l 3000"
+  }
+}
