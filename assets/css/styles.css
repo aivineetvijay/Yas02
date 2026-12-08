@@ -1,0 +1,149 @@
+body{margin:0;background:#ffffff}
+a{color:#005487}a:hover{color:#003a70}
+a:focus-visible,button:focus-visible{outline:2px solid #4197cb;outline-offset:2px}
+.ycg-pattern{background-image:repeating-linear-gradient(90deg,#99afc9 0 3px,transparent 3px 14px);-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}
+.ycg-pattern-light{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 3px,transparent 3px 14px);-webkit-mask-image:linear-gradient(270deg,#000,transparent);mask-image:linear-gradient(270deg,#000,transparent)}
+
+/* Hover */
+.btn-primary{transition:background .3s ease}
+.btn-primary:hover{background:#005487 !important}
+.btn-ghost{transition:background .3s ease,color .3s ease}
+.btn-ghost:hover{background:#ffffff !important;color:#202945 !important}
+.arrow-link svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.arrow-link:hover svg{transform:translateX(6px)}
+.care-row:hover{padding-left:32px !important}
+.card{transition:background .35s ease}
+.card .card-arrow{display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.card:hover{background:#e5eaf1 !important}
+.card:hover .card-arrow{transform:translateX(6px)}
+.tile{transition:border-color .4s ease,transform .4s cubic-bezier(.2,.7,.2,1)}
+.tile:hover{border-color:#4197cb !important;transform:translateY(-4px)}
+.tile .tile-ic{transition:background .4s ease,color .4s ease}
+.tile:hover .tile-ic{background:#003a70 !important;color:#ffffff !important}
+.feat .feat-img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.feat:hover .feat-img{transform:scale(1.06)}
+.feat .feat-go{transition:background .3s ease}.feat:hover .feat-go{background:#4197cb}
+.tile-cta:hover{background:#005487 !important;border-color:#005487 !important}
+@media (max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.bento .feat{grid-row:auto !important;grid-column:1 / -1}}
+@media (max-width:620px){.bento{grid-template-columns:minmax(0,1fr) !important}}
+.tile .tile-arrow{opacity:0;transform:translateX(-8px);transition:opacity .35s ease,transform .35s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .tile-arrow{opacity:1;transform:none}
+.center-card .center-img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.center-card:hover .center-img{transform:scale(1.06)}
+.center-card .center-more{transition:transform .5s cubic-bezier(.2,.7,.2,1),background .3s ease}
+.center-card:hover .center-more{transform:translateY(-8px);background:#003a70 !important}
+.nav-cta{position:relative}
+/* Header stays on one line: it sheds detail as the window narrows */
+@media (max-width:1360px){.quick-nav{gap:20px !important}.nav-cta svg{display:none}}
+@media (max-width:1180px){.hdr-row{padding:14px 32px !important;gap:16px !important}.quick-nav{gap:16px !important}.nav-cta{font-size:13px !important}.menu-label{display:none}.menu-btn{padding:0 !important}}
+@media (max-width:1000px){.quick-nav{display:none !important}}
+@media (max-width:520px){.book-btn{display:none !important}.hdr-row{padding:12px 20px !important}}
+.nav-cta::after{content:"";position:absolute;left:4px;right:4px;bottom:6px;height:2px;background:#4197cb;transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.nav-cta:hover{color:#005487 !important}.nav-cta:hover::after{transform:scaleX(1)}
+.nav-cta svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.nav-cta:hover svg{transform:translateY(-2px)}
+.menu-btn{transition:background .3s ease,color .3s ease}
+.menu-btn:hover{background:#202945 !important;color:#ffffff !important}
+.menu-link{transition:color .3s ease,padding-left .4s cubic-bezier(.2,.7,.2,1)}
+.menu-link:hover{color:#65b2e8 !important;padding-left:16px}
+
+/* Load-in and loops */
+@keyframes riseIn{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes heroScale{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes menuIn{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes cue{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(10px);opacity:.4}}
+.load-rise{animation:riseIn 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 120ms + 200ms)}
+.load-fade{animation:fadeIn 1.6s ease both}
+.load-scale{animation:heroScale 2.4s cubic-bezier(.2,.7,.2,1) both}
+.menu-panel{animation:menuIn .45s cubic-bezier(.2,.7,.2,1) both}
+.marquee-track{animation:marquee 28s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.cue{animation:cue 1.8s ease-in-out infinite}
+.mk{background-image:linear-gradient(#4197cb,#4197cb);background-repeat:no-repeat;background-position:0 92%;background-size:100% 4px;padding-bottom:2px}
+/* Interactive line pattern (LinePattern.dc.html) */
+@keyframes lpBreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.86)}}
+@keyframes lpWaveA{0%{transform:scaleY(1);filter:none}35%{transform:scaleY(.18);filter:brightness(1.9)}70%{transform:scaleY(1.06)}100%{transform:scaleY(1);filter:none}}
+@keyframes lpWaveB{0%{transform:scaleY(1);filter:none}35%{transform:scaleY(.18);filter:brightness(1.9)}70%{transform:scaleY(1.06)}100%{transform:scaleY(1);filter:none}}
+.lp-idle{transform-origin:50% 100%;animation:lpBreath 4.5s ease-in-out infinite}
+.lp-wave-a{transform-origin:50% 100%;animation:lpWaveA .9s cubic-bezier(.3,.7,.2,1) both}
+.lp-wave-b{transform-origin:50% 100%;animation:lpWaveB .9s cubic-bezier(.3,.7,.2,1) both}
+.pass{pointer-events:none}.pass a,.pass button,.pass .tile{pointer-events:auto}
+
+/* Scroll-linked motion */
+@keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes xfadeOut{to{opacity:0}}
+@keyframes heroTextOut{to{opacity:0;transform:translateY(-80px)}}
+@keyframes quoteIn{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@keyframes reveal{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
+@keyframes wordOn{from{opacity:.2}to{opacity:1}}
+@keyframes aboutOut{to{opacity:.25;transform:scale(.96)}}
+@keyframes sheetUp{from{transform:translateY(120px)}to{transform:none}}
+@keyframes markDraw{from{background-size:0% 4px}to{background-size:100% 4px}}
+@keyframes aboutZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes parallax{from{transform:translateY(-70px) scale(1.04)}to{transform:translateY(70px) scale(1.04)}}
+@keyframes curtain{from{clip-path:inset(14% 7% 0 7%);transform:translateY(80px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes portalOpen{from{clip-path:inset(26% 33% 26% 33%);transform:scale(1.18)}to{clip-path:inset(0 0 0 0);transform:scale(1)}}
+@keyframes darken{from{opacity:.25}to{opacity:.8}}
+@keyframes titleAway{to{opacity:0;transform:scale(.86) translateY(-60px);filter:blur(6px)}}
+@keyframes fromLeft{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes fromRight{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes tileIn{from{opacity:0;transform:translateY(80px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes lensGrow{from{clip-path:circle(70px at 78% 58%)}to{clip-path:circle(120% at 78% 58%)}}
+@keyframes lensZoom{from{transform:scale(1.35)}to{transform:scale(1)}}
+@keyframes cueAway{from{opacity:1}to{opacity:0}}
+@keyframes lineUp{from{transform:translateY(105%)}to{transform:none}}
+@keyframes countUp{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
+
+@supports (animation-timeline: view()) {
+  .progress{animation:progress linear both;animation-timeline:scroll(nearest block)}
+  .hero-wrap{view-timeline-name:--hero}
+  .hero-xfade{animation:xfadeOut linear both;animation-timeline:--hero;animation-range:contain 5% contain 55%}
+  .hero-text{animation:heroTextOut linear both;animation-timeline:--hero;animation-range:contain 0% contain 35%}
+  .hero-quote{animation:quoteIn linear both;animation-timeline:--hero;animation-range:contain 35% contain 80%}
+
+  .beyond-wrap{view-timeline-name:--beyond}
+  .beyond-lens{animation:lensGrow linear both;animation-timeline:--beyond;animation-range:contain 2% contain 40%}
+  .beyond-img{animation:lensZoom linear both;animation-timeline:--beyond;animation-range:contain 0% contain 50%}
+  .lens-cue{animation:cueAway linear both;animation-timeline:--beyond;animation-range:contain 0% contain 8%}
+  .line-in{animation:lineUp linear both;animation-timeline:--beyond;animation-range:entry calc(35% + var(--i,0) * 12%) entry calc(80% + var(--i,0) * 12%)}
+  .op-fade{animation:reveal linear both;animation-timeline:--beyond;animation-range:entry calc(50% + var(--i,0) * 7%) entry calc(95% + var(--i,0) * 4%)}
+  .tile{animation:tileIn linear both;animation-timeline:view();animation-range:entry calc(var(--i,0) * 9%) entry calc(75% + var(--i,0) * 9%)}
+
+  .reveal{animation:reveal linear both;animation-timeline:view();animation-range:entry calc(var(--i,0) * 8%) entry calc(70% + var(--i,0) * 8%)}
+  .count{animation:countUp linear both;animation-timeline:view();animation-range:entry calc(10% + var(--i,0) * 10%) entry calc(80% + var(--i,0) * 10%)}
+  .about-wrap{view-timeline-name:--about}
+  .aw{animation:wordOn linear both;animation-timeline:--about;animation-range:contain calc(2% + var(--i,0) * 2.3%) contain calc(7% + var(--i,0) * 2.3%)}
+  .mk{animation:wordOn linear both,markDraw linear both;animation-timeline:--about,--about;animation-range:contain calc(2% + var(--i,0) * 2.3%) contain calc(7% + var(--i,0) * 2.3%),contain calc(5% + var(--i,0) * 2.3%) contain calc(11% + var(--i,0) * 2.3%)}
+  .about-inner{animation:aboutOut linear both;animation-timeline:--about;animation-range:contain 86% contain 100%}
+  .sheet{animation:sheetUp linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  .about-prog{animation:progress linear both;animation-timeline:--about;animation-range:contain 2% contain 58%}
+  .about-img{animation:aboutZoom linear both;animation-timeline:--about;animation-range:contain 0% contain 100%}
+  .astat{animation:countUp linear both;animation-timeline:--about;animation-range:contain calc(58% + var(--i,0) * 4%) contain calc(68% + var(--i,0) * 4%)}
+  .px-box{view-timeline-name:--px}
+  .px-img{animation:parallax linear both;animation-timeline:--px;animation-range:cover 0% cover 100%}
+  .curtain{animation:curtain linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  .from-left{animation:fromLeft linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+  .from-right{animation:fromRight linear both;animation-timeline:view();animation-range:entry 10% entry 95%}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+
+/* ---- Static-site additions (replace what the design editor did) ---- */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+nav[hidden]{display:none !important}
+.line-pattern{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;box-sizing:border-box}
+.line-pattern .lp-bar{position:relative;display:block;flex:0 0 3px;width:3px;height:100%}
+.line-pattern .lp-wave{position:absolute;inset:0;display:block}
+.line-pattern .lp-fill{position:absolute;left:0;right:0;bottom:0;display:block;transform-origin:50% 100%;transition:height .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1),background .35s ease}
+.care-row{display:flex;align-items:center;gap:24px;min-height:84px;padding:0 24px;border-bottom:1px solid #d9d8d6;background:transparent;color:#4e5056;text-decoration:none;transition:background .35s ease,color .35s ease,padding .45s cubic-bezier(.2,.7,.2,1)}
+.care-row .care-num{color:#55596f}
+.care-row .care-dot{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:9999px;background:#e3e6ee;color:#202945;transition:background .35s ease,color .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.care-row.is-active{background:#ffffff;color:#202945}
+.care-row.is-active .care-num{color:#005487}
+.care-row.is-active .care-dot{background:#003a70;color:#ffffff;transform:rotate(-45deg)}
+.care-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .7s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.care-img.is-active{opacity:1;transform:scale(1)}
+@media (max-width:480px){h1{font-size:38px !important;overflow-wrap:anywhere}}
