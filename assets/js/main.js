@@ -95,37 +95,50 @@
     r.addEventListener('focus', function () { pickCare(i); });
   });
 
-  /* ---------- 2b. Key milestones: year tabs ---------- */
-  var ms = document.querySelector('.milestones');
-  if (ms) {
-    var msTabs = Array.prototype.slice.call(ms.querySelectorAll('.ms-tab'));
-    var msPanels = Array.prototype.slice.call(ms.querySelectorAll('.ms-panel'));
-    ms.classList.add('js');
-    var showYear = function (i, focus) {
-      msTabs.forEach(function (t, k) {
-        var on = k === i;
-        t.classList.toggle('is-active', on);
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        t.classList.toggle('is-done', k < i);
-        msPanels[k].classList.toggle('is-active', on);
-      });
-      var fill = ms.querySelector('.ms-fill');
-      if (fill) fill.style.setProperty('--p', msTabs.length > 1 ? i / (msTabs.length - 1) : 0);
-      if (focus) msTabs[i].focus();
+  /* ---------- 2b. Key milestones: cards slide sideways as the page scrolls ---------- */
+  var msSec = document.querySelector('.ms-section');
+  if (msSec) {
+    var msPin = msSec.querySelector('.ms-pin');
+    var msView = msSec.querySelector('.ms-viewport');
+    var msTrack = msSec.querySelector('.ms-track');
+    var msFill = msSec.querySelector('.ms-progress-fill');
+    var msReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var msDist = 0, msTicking = false;
+    var msSetP = function (p) { if (msFill) msFill.style.setProperty('--p', p.toFixed(4)); };
+    var msLayout = function () {
+      msSec.classList.remove('is-pinned');
+      msSec.style.height = '';
+      msTrack.style.transform = '';
+      var vw = msView.clientWidth, vh = window.innerHeight;
+      var dist = msTrack.scrollWidth - vw;
+      // pin only on screens wide and tall enough to show a full card
+      if (msReduce || window.innerWidth < 900 || vh < 760 || dist <= 0) { msDist = 0; msOnScroll(); return; }
+      msSec.classList.add('is-pinned');
+      // only keep the pin if the heading and the tallest card fit on screen
+      var need = msSec.querySelector('.ms-top').offsetHeight + msView.offsetHeight + 28 + 100 + 24;
+      if (need > vh) { msSec.classList.remove('is-pinned'); msDist = 0; msOnScroll(); return; }
+      msDist = dist;
+      msSec.style.height = (msPin.offsetHeight + dist) + 'px';
+      msOnScroll();
     };
-    msTabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { showYear(i); });
-      t.addEventListener('keydown', function (e) {
-        var n = msTabs.length, j = null;
-        if (e.key === 'ArrowRight') j = (i + 1) % n;
-        else if (e.key === 'ArrowLeft') j = (i - 1 + n) % n;
-        else if (e.key === 'Home') j = 0;
-        else if (e.key === 'End') j = n - 1;
-        if (j !== null) { e.preventDefault(); showYear(j, true); }
-      });
-    });
-    showYear(0);
+    var msUpdate = function () {
+      msTicking = false;
+      if (!msDist) {
+        var max = msView.scrollWidth - msView.clientWidth;
+        msSetP(max > 0 ? msView.scrollLeft / max : 0);
+        return;
+      }
+      var top = msSec.getBoundingClientRect().top;
+      var p = Math.min(1, Math.max(0, -top / msDist));
+      msTrack.style.transform = 'translate3d(' + (-p * msDist).toFixed(1) + 'px,0,0)';
+      msSetP(p);
+    };
+    var msOnScroll = function () { if (!msTicking) { msTicking = true; requestAnimationFrame(msUpdate); } };
+    window.addEventListener('scroll', msOnScroll, { passive: true });
+    msView.addEventListener('scroll', msOnScroll, { passive: true });
+    window.addEventListener('resize', msLayout);
+    window.addEventListener('load', msLayout);
+    msLayout();
   }
 
   /* ---------- 3. Line pattern ---------- */

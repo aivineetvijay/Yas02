@@ -156,32 +156,29 @@ a.contact-card:hover{background:#003a70 !important;border-color:#65b2e8 !importa
   #excellence>div,#specialties>div,#glance>div.pass,#app>div,#book>div.pass,#stories{padding-left:24px !important;padding-right:24px !important}
 }
 
-/* Key milestones: timeline tabs + navy year card */
-.ms-tabs{position:relative;display:flex;padding-bottom:28px;overflow-x:auto}
-.ms-track{position:absolute;left:10%;right:10%;bottom:35px;height:2px;background:#d9d8d6}
-.ms-fill{position:absolute;inset:0;background:#4197cb;transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.ms-tab{position:relative;flex:1 1 0;min-width:88px;display:flex;flex-direction:column;align-items:center;gap:18px;padding:8px 8px 0;background:none;border:0;color:#8b8f99;font:inherit;font-family:"Myriad Pro",Tahoma,sans-serif;font-size:24px;font-weight:700;cursor:pointer;transition:color .3s ease}
-.ms-tab:hover{color:#202945}
-.ms-dot{position:relative;z-index:1;width:16px;height:16px;border-radius:9999px;background:#ffffff;border:2px solid #bcc3d6;box-sizing:border-box;transition:background .3s ease,border-color .3s ease,box-shadow .3s ease,transform .3s ease}
-.ms-tab:hover .ms-dot{border-color:#4197cb}
-.ms-tab.is-done .ms-dot{background:#4197cb;border-color:#4197cb}
-.ms-tab.is-active{color:#202945}
-.ms-tab.is-active .ms-dot{background:#003a70;border-color:#003a70;box-shadow:0 0 0 6px rgba(65,151,203,.22);transform:scale(1.15)}
-.ms-panel{display:flex;flex-wrap:wrap;gap:24px 48px;padding:24px 0 0}
-.milestones.js .ms-panel{display:none}
-.milestones.js .ms-panel.is-active{display:flex;animation:fadeIn .5s ease both}
-.milestones:not(.js) .ms-tabs{display:none}
-.milestones:not(.js) .ms-panel{padding-bottom:40px}
-.ms-head{position:relative;flex:0 1 380px;min-width:0;min-height:300px;padding:36px 36px 32px;box-sizing:border-box;background:#202945;color:#ffffff;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-.ms-head .line-pattern{left:auto;width:55%;height:62%;top:0;pointer-events:auto}
+/* Key milestones: pinned horizontal card track */
+.ms-pin{padding:120px 0 96px;overflow:hidden}
+.ms-section.is-pinned .ms-pin{position:sticky;top:0;height:100vh;box-sizing:border-box;padding:100px 0 24px;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.ms-section.is-pinned h2{font-size:clamp(28px,2.6vw,40px) !important}
+.ms-section.is-pinned .ms-card{align-self:flex-start}
+.ms-section:not(.is-pinned) .ms-top{margin-bottom:40px !important}
+.ms-progress{position:relative;height:3px;background:#e5eaf1}
+.ms-progress-fill{position:absolute;inset:0;background:#4197cb;transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.ms-viewport{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.ms-viewport::-webkit-scrollbar{display:none}
+.ms-section.is-pinned .ms-viewport{overflow:visible}
+.ms-track{display:flex;gap:24px;margin:0;padding:0 max(64px,calc((100vw - 1312px) / 2 + 64px));list-style:none;width:max-content;will-change:transform}
+.ms-card{position:relative;flex:0 0 400px;display:flex;flex-direction:column;background:#ffffff;border:1px solid #e5eaf1;scroll-snap-align:start;scroll-margin-left:64px;transition:border-color .4s ease,transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease}
+.ms-card:hover{border-color:#4197cb;transform:translateY(-6px);box-shadow:0 24px 48px rgba(32,41,69,.12)}
+.ms-card-head{position:relative;padding:22px 28px 20px;background:#202945;color:#ffffff;overflow:hidden}
+.ms-card:nth-child(even) .ms-card-head{background:#003a70}
+.ms-card-head .line-pattern{left:auto;width:50%;height:70%;top:0}
 .ms-kicker{position:relative;color:#65b2e8;font-size:12px;font-weight:700;letter-spacing:.14em}
-.ms-year{position:relative;display:block;margin-top:10px;color:#ffffff;font-family:"Myriad Pro",Tahoma,sans-serif;font-size:88px;line-height:.9;font-weight:700;letter-spacing:-.02em}
-.ms-head p{position:relative;margin:16px 0 0;color:#bcc3d6;font-size:16px;line-height:24px}
-.ms-list{position:relative;flex:1 1 520px;min-width:0;margin:0;padding:8px 0 0 32px;list-style:none}
-.ms-list::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;width:2px;background:linear-gradient(#4197cb,#cfe1f1)}
-.ms-list li{position:relative;display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:12px 16px;margin-bottom:6px;color:#202945;font-size:16px;line-height:24px;transition:background .3s ease}
-.ms-list li::before{content:"";position:absolute;left:-31px;top:19px;width:12px;height:12px;border-radius:9999px;background:#ffffff;border:2px solid #4197cb;box-sizing:border-box;transition:background .3s ease}
-.ms-list li:hover{background:#ecf3f9}
-.ms-list li:hover::before{background:#4197cb}
-.ms-month{color:#005487;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:24px}
-@media (max-width:620px){#milestones>div,#centers>div{padding-left:24px !important;padding-right:24px !important}.ms-tab{font-size:18px;min-width:64px}.ms-list li{grid-template-columns:minmax(0,1fr);gap:2px;padding:10px 8px}.ms-year{font-size:64px}.ms-head{min-height:240px;padding:28px}}
+.ms-year{position:relative;margin:6px 0 0;font-family:"Myriad Pro",Tahoma,sans-serif;font-size:60px;line-height:.9;font-weight:700;letter-spacing:-.02em}
+.ms-card-head p{position:relative;margin:10px 0 0;max-width:300px;color:#bcc3d6;font-size:15px;line-height:22px}
+.ms-list{position:relative;flex:1 1 auto;margin:0;padding:14px 24px 14px 50px;list-style:none}
+.ms-list::before{content:"";position:absolute;left:30px;top:30px;bottom:30px;width:2px;background:linear-gradient(#4197cb,#cfe1f1)}
+.ms-list li{position:relative;display:flex;flex-direction:column;padding:4px 0;color:#202945;font-size:14px;line-height:20px}
+.ms-list li::before{content:"";position:absolute;left:-25px;top:9px;width:10px;height:10px;border-radius:9999px;background:#ffffff;border:2px solid #4197cb;box-sizing:border-box}
+.ms-month{color:#005487;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:16px}
+@media (max-width:620px){#milestones .ms-top,#centers>div{padding-left:24px !important;padding-right:24px !important}.ms-track{padding:0 24px}.ms-card{flex-basis:300px}.ms-year{font-size:56px}.ms-card-head{padding:22px}.ms-list{padding-right:18px}.ms-card{scroll-margin-left:24px}}

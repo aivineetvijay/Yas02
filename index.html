@@ -206,34 +206,40 @@
 </section>
 
 
-<!-- Key milestones: minimal year-by-year timeline. Pick a year (click or arrow keys); without JavaScript every year shows. -->
-<section id="milestones" class="sheet" style="position: relative; z-index: 2; margin-top: -200px; background: #ffffff; overflow: hidden">
-<div style="position: relative; max-width: 1312px; margin: 0 auto; padding: 120px 64px 144px; box-sizing: border-box">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 64px; margin-bottom: 48px">
-<div class="reveal" style="flex: 1 1 520px; min-width: 0">
-<p style="margin: 0 0 16px; color: #005487; font-family: &quot;Myriad Pro&quot;, Tahoma, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.12em">KEY MILESTONES</p>
-<h2 style="margin: 0; color: #202945; font-family: &quot;Myriad Pro&quot;, Tahoma, sans-serif; font-size: clamp(34px, 3.4vw, 52px); line-height: 1.05; font-weight: 700">A track record of progress and regional firsts.</h2>
+<!-- Key milestones: year cards that slide horizontally while the page scrolls (pinned). Narrow/short screens and reduced motion get a normal swipeable row. -->
+<section id="milestones" class="sheet ms-section" style="position: relative; z-index: 2; margin-top: -200px; background: #ffffff">
+<div class="ms-pin">
+<div class="ms-top" style="max-width: 1312px; margin: 0 auto; padding: 0 64px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 64px">
+<div style="flex: 1 1 520px; min-width: 0">
+<p style="margin: 0 0 14px; color: #005487; font-family: &quot;Myriad Pro&quot;, Tahoma, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.12em">KEY MILESTONES</p>
+<h2 style="margin: 0; color: #202945; font-family: &quot;Myriad Pro&quot;, Tahoma, sans-serif; font-size: clamp(32px, 3.2vw, 48px); line-height: 1.05; font-weight: 700">A track record of progress and regional firsts.</h2>
 </div>
-<p class="reveal" style="--i: 1; flex: 0 1 400px; margin: 0; color: #4e5056; font-size: 18px; line-height: 28px; font-weight: 300">From the first transplant to the world’s cellular‑therapy map: five years of firsts for the UAE and the region.</p>
+<div style="flex: 0 1 380px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; color: #4e5056; font-size: 17px; line-height: 26px; font-weight: 300">From the first transplant to the world’s cellular‑therapy map: five years of firsts for the UAE and the region.</p>
+<div class="ms-progress" aria-hidden="true"><span class="ms-progress-fill"></span></div>
 </div>
-<div class="milestones reveal">
-<div class="ms-tabs" role="tablist" aria-label="Milestone years">
-<span class="ms-track" aria-hidden="true"><span class="ms-fill"></span></span>
-<button type="button" role="tab" class="ms-tab is-active" id="ms-tab-2022" aria-controls="ms-panel-2022" aria-selected="true" tabindex="0"><span class="ms-tab-year">2022</span><span class="ms-dot" aria-hidden="true"></span></button>
-<button type="button" role="tab" class="ms-tab" id="ms-tab-2023" aria-controls="ms-panel-2023" aria-selected="false" tabindex="-1"><span class="ms-tab-year">2023</span><span class="ms-dot" aria-hidden="true"></span></button>
-<button type="button" role="tab" class="ms-tab" id="ms-tab-2024" aria-controls="ms-panel-2024" aria-selected="false" tabindex="-1"><span class="ms-tab-year">2024</span><span class="ms-dot" aria-hidden="true"></span></button>
-<button type="button" role="tab" class="ms-tab" id="ms-tab-2025" aria-controls="ms-panel-2025" aria-selected="false" tabindex="-1"><span class="ms-tab-year">2025</span><span class="ms-dot" aria-hidden="true"></span></button>
-<button type="button" role="tab" class="ms-tab" id="ms-tab-2026" aria-controls="ms-panel-2026" aria-selected="false" tabindex="-1"><span class="ms-tab-year">2026</span><span class="ms-dot" aria-hidden="true"></span></button>
 </div>
-<div class="ms-panel" role="tabpanel" id="ms-panel-2022" aria-labelledby="ms-tab-2022" tabindex="0">
-<div class="ms-head"><div class="line-pattern" aria-hidden="true" data-effect="magnet" data-tone="light" data-count="18" data-fade="left"></div><span class="ms-kicker">2 MILESTONES</span><span class="ms-year">2022</span><p>1st autologous HSCT at YCKC; the region’s 1st MS transplant</p></div>
+<div class="ms-viewport" tabindex="0" aria-label="Key milestones, 2022 to 2026">
+<ol class="ms-track">
+<li class="ms-card">
+<div class="ms-card-head">
+<div class="line-pattern" aria-hidden="true" data-effect="magnet" data-tone="light" data-count="16" data-fade="left"></div>
+<span class="ms-kicker">01 · 2 MILESTONES</span>
+<h3 class="ms-year">2022</h3>
+<p>1st autologous HSCT at YCKC; the region’s 1st MS transplant</p>
+</div>
 <ol class="ms-list">
 <li><span class="ms-month">May</span><span>1st Autologous Hematopoietic Stem Cell Transplantation (HSCT) at Yas Clinic Khalifa City</span></li>
 <li><span class="ms-month">November</span><span>1st Multiple Sclerosis Transplant in the Region</span></li>
 </ol>
+</li>
+<li class="ms-card">
+<div class="ms-card-head">
+<div class="line-pattern" aria-hidden="true" data-effect="magnet" data-tone="light" data-count="16" data-fade="left"></div>
+<span class="ms-kicker">02 · 5 MILESTONES</span>
+<h3 class="ms-year">2023</h3>
+<p>DOH Center of Excellence in HSCT; 1st UAE-manufactured CAR-T</p>
 </div>
-<div class="ms-panel" role="tabpanel" id="ms-panel-2023" aria-labelledby="ms-tab-2023" tabindex="0">
-<div class="ms-head"><div class="line-pattern" aria-hidden="true" data-effect="magnet" data-tone="light" data-count="18" data-fade="left"></div><span class="ms-kicker">5 MILESTONES</span><span class="ms-year">2023</span><p>DOH Center of Excellence in HSCT; 1st UAE-manufactured CAR-T</p></div>
 <ol class="ms-list">
 <li><span class="ms-month">March</span><span>Received Center of Excellence in Hematopoietic Stem Cell Transplantation (HSCT)</span></li>
 <li><span class="ms-month">June</span><span>Joined the EBMT Registry (European Society for Blood and Marrow Transplantation)</span></li>
@@ -241,9 +247,14 @@
 <li><span class="ms-month">August</span><span>1st UAE-Manufactured CAR-T at ADSCC</span></li>
 <li><span class="ms-month">November</span><span>ADSCC’s 1st Bone Marrow &amp; Cellular Therapy Congress in the UAE</span></li>
 </ol>
+</li>
+<li class="ms-card">
+<div class="ms-card-head">
+<div class="line-pattern" aria-hidden="true" data-effect="magnet" data-tone="light" data-count="16" data-fade="left"></div>
+<span class="ms-kicker">03 · 6 MILESTONES</span>
+<h3 class="ms-year">2024</h3>
+<p>JCI Gold Seal; 1st FACT &amp; AABB accreditations in the UAE</p>
 </div>
-<div class="ms-panel" role="tabpanel" id="ms-panel-2024" aria-labelledby="ms-tab-2024" tabindex="0">
-<div class="ms-head"><div class="line-pattern" aria-hidden="true" data-effect="magnet" data-tone="light" data-count="18" data-fade="left"></div><span class="ms-kicker">6 MILESTONES</span><span class="ms-year">2024</span><p>JCI Gold Seal; 1st FACT &amp; AABB accreditations in the UAE</p></div>
 <ol class="ms-list">
 <li><span class="ms-month">April</span><span>1st in UAE and 2nd in GCC to earn FACT Accreditation</span></li>
 <li><span class="ms-month">May</span><span>Received the JCI Gold Seal of Approval</span></li>
@@ -252,9 +263,14 @@
 <li><span class="ms-month">October</span><span>ADSCC’s 2nd Bone Marrow &amp; Cellular Therapy Congress in the UAE</span></li>
 <li><span class="ms-month">December</span><span>1st in UAE to earn AABB Accreditation for Hematopoietic Progenitor Cell (HPC) Collection</span></li>
 </ol>
+</li>
+<li class="ms-card">
+<div class="ms-card-head">
+<div class="line-pattern" aria-hidden="true" data-effect="magnet" data-tone="light" data-count="16" data-fade="left"></div>
+<span class="ms-kicker">04 · 8 MILESTONES</span>
+<h3 class="ms-year">2025</h3>
+<p>Kite-qualified CAR-T centre; 1st gene therapy infusion; 1st MUD case</p>
 </div>
-<div class="ms-panel" role="tabpanel" id="ms-panel-2025" aria-labelledby="ms-tab-2025" tabindex="0">
-<div class="ms-head"><div class="line-pattern" aria-hidden="true" data-effect="magnet" data-tone="light" data-count="18" data-fade="left"></div><span class="ms-kicker">8 MILESTONES</span><span class="ms-year">2025</span><p>Kite-qualified CAR-T centre; 1st gene therapy infusion; 1st MUD case</p></div>
 <ol class="ms-list">
 <li><span class="ms-month">March</span><span>Approved by Kite Pharmaceuticals as a Qualified CAR-T Center</span></li>
 <li><span class="ms-month">March</span><span>1st Gene Therapy Infusion</span></li>
@@ -265,16 +281,22 @@
 <li><span class="ms-month">December</span><span>1st MUD Patient</span></li>
 <li><span class="ms-month">December</span><span>FACT comprehensive accreditation</span></li>
 </ol>
+</li>
+<li class="ms-card">
+<div class="ms-card-head">
+<div class="line-pattern" aria-hidden="true" data-effect="magnet" data-tone="light" data-count="16" data-fade="left"></div>
+<span class="ms-kicker">05 · 4 MILESTONES</span>
+<h3 class="ms-year">2026</h3>
+<p>1st commercial Yescarta; Novartis Kymriah qualification</p>
 </div>
-<div class="ms-panel" role="tabpanel" id="ms-panel-2026" aria-labelledby="ms-tab-2026" tabindex="0">
-<div class="ms-head"><div class="line-pattern" aria-hidden="true" data-effect="magnet" data-tone="light" data-count="18" data-fade="left"></div><span class="ms-kicker">4 MILESTONES</span><span class="ms-year">2026</span><p>1st commercial Yescarta; Novartis Kymriah qualification</p></div>
 <ol class="ms-list">
 <li><span class="ms-month">January</span><span>1st Yescarta commercial CAR-T infusion</span></li>
 <li><span class="ms-month">Opening</span><span>Grand opening of the Yas Clinic Khalifa City internal laboratory</span></li>
 <li><span class="ms-month">February</span><span>YCKC first hospital qualified by Novartis for administration of Kymriah</span></li>
 <li><span class="ms-month">April</span><span>2nd highest Casgevy dose globally</span></li>
 </ol>
-</div>
+</li>
+</ol>
 </div>
 </div>
 </section>
