@@ -156,21 +156,32 @@ a.contact-card:hover{background:#003a70 !important;border-color:#65b2e8 !importa
   #excellence>div,#specialties>div,#glance>div.pass,#app>div,#book>div.pass,#stories{padding-left:24px !important;padding-right:24px !important}
 }
 
-/* Key milestones: minimal tabbed timeline */
-.ms-tabs{display:flex;border-bottom:1px solid #d9d8d6;overflow-x:auto}
-.ms-tab{flex:1 1 0;min-width:88px;min-height:64px;padding:0 8px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:#8b8f99;font:inherit;font-family:"Myriad Pro",Tahoma,sans-serif;font-size:24px;font-weight:700;cursor:pointer;transition:color .3s ease,border-color .3s ease}
+/* Key milestones: timeline tabs + navy year card */
+.ms-tabs{position:relative;display:flex;padding-bottom:28px;overflow-x:auto}
+.ms-track{position:absolute;left:10%;right:10%;bottom:35px;height:2px;background:#d9d8d6}
+.ms-fill{position:absolute;inset:0;background:#4197cb;transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ms-tab{position:relative;flex:1 1 0;min-width:88px;display:flex;flex-direction:column;align-items:center;gap:18px;padding:8px 8px 0;background:none;border:0;color:#8b8f99;font:inherit;font-family:"Myriad Pro",Tahoma,sans-serif;font-size:24px;font-weight:700;cursor:pointer;transition:color .3s ease}
 .ms-tab:hover{color:#202945}
-.ms-tab.is-active{color:#202945;border-bottom-color:#4197cb}
-.ms-panel{display:flex;flex-wrap:wrap;gap:24px 64px;padding:40px 0 0}
+.ms-dot{position:relative;z-index:1;width:16px;height:16px;border-radius:9999px;background:#ffffff;border:2px solid #bcc3d6;box-sizing:border-box;transition:background .3s ease,border-color .3s ease,box-shadow .3s ease,transform .3s ease}
+.ms-tab:hover .ms-dot{border-color:#4197cb}
+.ms-tab.is-done .ms-dot{background:#4197cb;border-color:#4197cb}
+.ms-tab.is-active{color:#202945}
+.ms-tab.is-active .ms-dot{background:#003a70;border-color:#003a70;box-shadow:0 0 0 6px rgba(65,151,203,.22);transform:scale(1.15)}
+.ms-panel{display:flex;flex-wrap:wrap;gap:24px 48px;padding:24px 0 0}
 .milestones.js .ms-panel{display:none}
 .milestones.js .ms-panel.is-active{display:flex;animation:fadeIn .5s ease both}
 .milestones:not(.js) .ms-tabs{display:none}
-.milestones:not(.js) .ms-panel{border-top:1px solid #d9d8d6;padding-bottom:40px}
-.ms-head{flex:0 1 320px;min-width:0}
-.ms-year{display:block;color:#005487;font-family:"Myriad Pro",Tahoma,sans-serif;font-size:64px;line-height:1;font-weight:700}
-.ms-head p{margin:14px 0 0;color:#4e5056;font-size:16px;line-height:24px}
-.ms-list{flex:1 1 520px;min-width:0;margin:0;padding:0;list-style:none}
-.ms-list li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid #e5eaf1;color:#202945;font-size:16px;line-height:24px}
-.ms-list li:first-child{padding-top:0}
+.milestones:not(.js) .ms-panel{padding-bottom:40px}
+.ms-head{position:relative;flex:0 1 380px;min-width:0;min-height:300px;padding:36px 36px 32px;box-sizing:border-box;background:#202945;color:#ffffff;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.ms-head .line-pattern{left:auto;width:55%;height:62%;top:0;pointer-events:auto}
+.ms-kicker{position:relative;color:#65b2e8;font-size:12px;font-weight:700;letter-spacing:.14em}
+.ms-year{position:relative;display:block;margin-top:10px;color:#ffffff;font-family:"Myriad Pro",Tahoma,sans-serif;font-size:88px;line-height:.9;font-weight:700;letter-spacing:-.02em}
+.ms-head p{position:relative;margin:16px 0 0;color:#bcc3d6;font-size:16px;line-height:24px}
+.ms-list{position:relative;flex:1 1 520px;min-width:0;margin:0;padding:8px 0 0 32px;list-style:none}
+.ms-list::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;width:2px;background:linear-gradient(#4197cb,#cfe1f1)}
+.ms-list li{position:relative;display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:12px 16px;margin-bottom:6px;color:#202945;font-size:16px;line-height:24px;transition:background .3s ease}
+.ms-list li::before{content:"";position:absolute;left:-31px;top:19px;width:12px;height:12px;border-radius:9999px;background:#ffffff;border:2px solid #4197cb;box-sizing:border-box;transition:background .3s ease}
+.ms-list li:hover{background:#ecf3f9}
+.ms-list li:hover::before{background:#4197cb}
 .ms-month{color:#005487;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:24px}
-@media (max-width:620px){#milestones>div,#centers>div{padding-left:24px !important;padding-right:24px !important}.ms-tab{font-size:18px;min-width:64px}.ms-list li{grid-template-columns:minmax(0,1fr);gap:2px}.ms-year{font-size:48px}}
+@media (max-width:620px){#milestones>div,#centers>div{padding-left:24px !important;padding-right:24px !important}.ms-tab{font-size:18px;min-width:64px}.ms-list li{grid-template-columns:minmax(0,1fr);gap:2px;padding:10px 8px}.ms-year{font-size:64px}.ms-head{min-height:240px;padding:28px}}

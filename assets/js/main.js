@@ -107,8 +107,11 @@
         t.classList.toggle('is-active', on);
         t.setAttribute('aria-selected', on ? 'true' : 'false');
         t.tabIndex = on ? 0 : -1;
+        t.classList.toggle('is-done', k < i);
         msPanels[k].classList.toggle('is-active', on);
       });
+      var fill = ms.querySelector('.ms-fill');
+      if (fill) fill.style.setProperty('--p', msTabs.length > 1 ? i / (msTabs.length - 1) : 0);
       if (focus) msTabs[i].focus();
     };
     msTabs.forEach(function (t, i) {
