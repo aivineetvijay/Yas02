@@ -95,6 +95,36 @@
     r.addEventListener('focus', function () { pickCare(i); });
   });
 
+  /* ---------- 2b. Key milestones: year tabs ---------- */
+  var ms = document.querySelector('.milestones');
+  if (ms) {
+    var msTabs = Array.prototype.slice.call(ms.querySelectorAll('.ms-tab'));
+    var msPanels = Array.prototype.slice.call(ms.querySelectorAll('.ms-panel'));
+    ms.classList.add('js');
+    var showYear = function (i, focus) {
+      msTabs.forEach(function (t, k) {
+        var on = k === i;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        msPanels[k].classList.toggle('is-active', on);
+      });
+      if (focus) msTabs[i].focus();
+    };
+    msTabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { showYear(i); });
+      t.addEventListener('keydown', function (e) {
+        var n = msTabs.length, j = null;
+        if (e.key === 'ArrowRight') j = (i + 1) % n;
+        else if (e.key === 'ArrowLeft') j = (i - 1 + n) % n;
+        else if (e.key === 'Home') j = 0;
+        else if (e.key === 'End') j = n - 1;
+        if (j !== null) { e.preventDefault(); showYear(j, true); }
+      });
+    });
+    showYear(0);
+  }
+
   /* ---------- 3. Line pattern ---------- */
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TONES = {
